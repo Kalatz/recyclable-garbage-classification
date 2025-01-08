@@ -2,4 +2,3 @@ dataset/
 baseline/
 checkpoint/
 .ipynb_checkpoints/
-.gitignore
