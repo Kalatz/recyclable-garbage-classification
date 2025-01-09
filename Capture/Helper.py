@@ -6,6 +6,7 @@ import cv2
 import pyaudio
 import shutil
 import os
+import json
 
 # %%
 class DataLabelingWindow:
@@ -144,6 +145,7 @@ def change_last_file_name(folder_path, new_name):
 # %%
 def delete_placeholder(subfolder):
     # Construct the full path to the subfolder
+    dataset_folder = "..\dataset"
     subfolder_path = os.path.join(dataset_folder, subfolder)
 
     # Get a list of all files in the subfolder
