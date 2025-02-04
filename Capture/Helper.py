@@ -89,7 +89,10 @@ class Interpreter:
             "0" : "No-N/a", "1": "Yes", 
             "M" : "Material", "T" : "Top/Cap" , "L" : "Label", "C" : "Contaminates", "D" : "Deformation",
             "M0" : "Plastic",
-            "M4" : "Metal"
+            "M4" : "Metal",
+            "M7" : "Glass",
+            "M8" : "Pap Composite",
+            "M9" : "Plastic Composite"
         }
 
     def get_value(self, key):
@@ -120,7 +123,36 @@ class Interpreter:
                 self.interpreter.get(string[8]), 
                 self.interpreter.get(string[10])
             ])
+            
+    def reverse_from_dataframe_row(self, row, datatype):
+        """
+        Reconstructs the full file name from a DataFrame row.
+        The name will include the file_counter (or ID) and descriptions in a structured format.
+        Example output: "1ic_M01T1L0C1D0"
+        """
+        if datatype not in ["a", "ic", "id", "vc", "vd"]:
+            raise ValueError("Invalid datatype. Allowed values are: 'a', 'ic', 'id', 'vc', 'vd'")
 
+        # Extract key values for each column
+        file_counter = row['ID']  # Extract the ID or file counter
+        material = self.get_key(row['Material'])  # M (e.g., M01 for HDPE)
+        top = self.get_key(row['Top/Cap'])      # T (e.g., T0 for No Top)
+        label = self.get_key(row['Label'])    # L (e.g., L0 for No Label)
+        contaminates = self.get_key(row['Contaminates'])  # C (e.g., C1 for Yes)
+        deformation = self.get_key(row['Deformation'])   # D (e.g., D0 for No Deformation)
+
+        # Construct the name with the format: <ID>ic_M<Material>T<Top>L<Label>C<Contaminates>D<Deformation>
+        full_name = f"{file_counter}{datatype}_M{material}T{top}L{label}C{contaminates}D{deformation}"
+
+        # Add the appropriate file extension based on datatype
+        if datatype in ["ic", "id"]:
+            full_name += ".png"
+        elif datatype == "a":
+            full_name += ".wav"
+        elif datatype == "vd":
+            full_name += ".avi"
+
+        return full_name
 # %%
 def change_last_file_name(folder_path, new_name):
     # Get list of files in the folder
