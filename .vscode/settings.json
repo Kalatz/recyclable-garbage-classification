@@ -1,6 +1,7 @@
 {
     "python.analysis.extraPaths": [
         "${workspaceFolder}/./Capture",
+        "${workspaceFolder}/./OtherClassifiers/",
     ],
     "python.analysis.typeCheckingMode": "off",
     "python.analysis.autoImportCompletions": true,
