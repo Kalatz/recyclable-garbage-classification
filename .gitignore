@@ -1,4 +1,12 @@
 dataset/
 baseline/
 checkpoint/
+DataExploration/audio_samples
 .ipynb_checkpoints/
+NeuralNetwork/audionn/checkpoints
+NeuralNetwork/audionn/checkpoints1
+NeuralNetwork/audionn/checkpoints_all
+NeuralNetwork/audionn/checkpoints_fill
+NeuralNetwork/audionn/checkpoints_no_composites
+NeuralNetwork/colorimg/checkpoints
+NeuralNetwork/colorimg/old
