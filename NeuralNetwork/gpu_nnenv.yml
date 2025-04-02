@@ -1,4 +1,4 @@
-name: temp_3
+name: gpu_nnenv
 channels:
   - conda-forge
   - defaults

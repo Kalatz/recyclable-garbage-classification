@@ -9,4 +9,7 @@ NeuralNetwork/audionn/checkpoints_all
 NeuralNetwork/audionn/checkpoints_fill
 NeuralNetwork/audionn/checkpoints_no_composites
 NeuralNetwork/colorimg/checkpoints
+NeuralNetwork/colorimg/checkpoints_no_composites
+NeuralNetwork/colorimg/checkpoints_resnet
 NeuralNetwork/colorimg/old
+.extras
