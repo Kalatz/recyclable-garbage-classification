@@ -130,8 +130,8 @@ class Interpreter:
         The name will include the file_counter (or ID) and descriptions in a structured format.
         Example output: "1ic_M01T1L0C1D0"
         """
-        if datatype not in ["a", "ic", "id", "vc", "vd"]:
-            raise ValueError("Invalid datatype. Allowed values are: 'a', 'ic', 'id', 'vc', 'vd'")
+        if datatype not in ["a", "ic", "id", "vc", "vd", "none"]:
+            raise ValueError("Invalid datatype. Allowed values are: 'a', 'ic', 'id', 'vc', 'vd', 'none'.")
 
         # Extract key values for each column
         file_counter = row['ID']  # Extract the ID or file counter
@@ -151,7 +151,8 @@ class Interpreter:
             full_name += ".wav"
         elif datatype == "vd":
             full_name += ".avi"
-
+        elif datatype == "none":
+            full_name = f"M{material}T{top}L{label}C{contaminates}D{deformation}"
         return full_name
 # %%
 def change_last_file_name(folder_path, new_name):
