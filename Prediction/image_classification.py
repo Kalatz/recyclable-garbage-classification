@@ -1,7 +1,6 @@
 # Image Classification
 from tensorflow.keras.preprocessing.image import load_img, img_to_array
 import numpy as np
-import numpy as np
 from tensorflow.keras.models import load_model
 import json
 import sys
@@ -20,26 +19,30 @@ def img_pred(image_path):
     
     img_array = np.expand_dims(img_array, axis=0)
   
-    image_model = load_model(r'C:\Users\Vagos\Desktop\Thesis\Recyclable-Garbage-Classification\NeuralNetwork\colorimg\checkpoints\acc0.852_fold_4_Oversampling.keras')
+    image_model = load_model(r'C:\Users\vkala\Documents\Recyclable-Garbage-Classification\NeuralNetwork\weights\acc0.852_fold_4_Oversampling.keras') #! Change to load your model here
 
     # Predict
     image_pred = image_model.predict(img_array, verbose=0)
     
     # Normalize the prediction from 0 to 1 
-    predicted_class = image_pred.tolist()
+    probability_prediction = image_pred.tolist()
 
-    min_val = np.min(predicted_class)
-    max_val = np.max(predicted_class)
-    normalized_prediction = (predicted_class - min_val) / (max_val - min_val)
+    min_val = np.min(probability_prediction)
+    max_val = np.max(probability_prediction)
+    normalized_probability_prediction = (probability_prediction - min_val) / (max_val - min_val)
     
-    return normalized_prediction.tolist(), class_mapping
+    #  Predicted class
+    predicted_class_num = np.argmax(normalized_probability_prediction, axis=1)
+    predicted_class = list(class_mapping.keys())[list(class_mapping.values()).index(predicted_class_num[0])]
+    
+    return normalized_probability_prediction.tolist(), class_mapping, predicted_class
 
 # Example usage
 if __name__ == '__main__':
     
-    #image_path = r'C:\Users\Vagos\Desktop\Thesis\Recyclable-Garbage-Classification\dataset\color_img\1ic_M01T1L1C0D0.png'
+    # image_path = r'C:\Users\vkala\Documents\Recyclable-Garbage-Classification\dataset\color_img\1ic_M01T1L1C0D0.png' #! Change this to your image path
     image_path = sys.argv[1]
-    predicted_class, class_mapping = img_pred(image_path)
-    
+    probability_prediction, class_mapping, predicted_class = img_pred(image_path)
+
     # Return JSON output
-    print(json.dumps({"prediction": predicted_class, "class_mapping": class_mapping}, indent=4))
+    print(json.dumps({"prediction_probabilities": probability_prediction, "class_mapping": class_mapping, "predicted_class": predicted_class}, indent=4))
