@@ -75,8 +75,8 @@ def extract_mfcc_single(file_path, config, max_mfcc_len, _min, _max):
 if __name__ == '__main__':
     
     # Example usage for single file
-    file_path = r'..\dataset\audio\clean_audio1_48000hz_75perc\1a_M01T1L1C0D0.wav'
+    file_path = r'C:\Users\vkala\Documents\Recyclable-Garbage-Classification\dataset\audio\1a_M01T1L1C0D0.wav' #! Change this to your audio path
     config = Config(nfilt=40, nfeat=20, nfft=compute_nfft(48000), rate=48000)
     
-    X_single = extract_mfcc_single(file_path, config, 173, 0, 1)
+    X_single = extract_mfcc_single(file_path, config, 233, -127.77810334218239, 82.62392272611731)
     print("X_single Shape:", X_single.shape)
