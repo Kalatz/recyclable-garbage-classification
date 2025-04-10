@@ -176,9 +176,8 @@ def change_last_file_name(folder_path, new_name):
     os.rename(old_file_path, new_file_path)
 
 # %%
-def delete_placeholder(subfolder):
+def delete_placeholder(dataset_folder, subfolder):
     # Construct the full path to the subfolder
-    dataset_folder = "..\dataset"
     subfolder_path = os.path.join(dataset_folder, subfolder)
 
     # Get a list of all files in the subfolder
@@ -258,7 +257,7 @@ def backup_folder(file_counter):
 def item_counts():
     
     # Read dataset csv
-    input_file = 'dataset/dataset.csv'
+    input_file = '../dataset/dataset.csv'
     df = pd.read_csv(input_file)
     
     # Count the occurrences of each unique item in the first column
@@ -266,7 +265,7 @@ def item_counts():
     item_counts.columns = ['item_name', 'number_of_samples']
     
     # Save the results to a JSONL file
-    output_file = 'dataset/item_counts.jsonl'
+    output_file = '../dataset/item_counts.jsonl'
     with open(output_file, 'w') as f:
         for _, row in item_counts.iterrows():
             json_record = row.to_dict()
