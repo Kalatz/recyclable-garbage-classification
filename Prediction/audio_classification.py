@@ -1,5 +1,4 @@
 # Audio Classification
-from matplotlib.pyplot import cla
 import numpy as np
 import os
 os.environ['TF_ENABLE_ONEDNN_OPTS'] = '0'
@@ -29,13 +28,10 @@ def audio_pred(audio_path):
     probability_prediction = audio_pred.tolist()
     fill_probability_prediction = audio_fill_pred.tolist()
 
-
     min_val = np.min(probability_prediction)
     max_val = np.max(probability_prediction)
     normalized_probability_prediction = (probability_prediction - min_val) / (max_val - min_val)
-    # fill_min_val = np.min(fill_probability_prediction)
-    # fill_max_val = np.max(fill_probability_prediction)
-    # fill_normalized_probability_prediction = (fill_probability_prediction - fill_min_val) / (fill_max_val - fill_min_val)    
+   
     
     #  Predicted class
     predicted_class_num = np.argmax(normalized_probability_prediction, axis=1)
