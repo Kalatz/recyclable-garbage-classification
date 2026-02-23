@@ -1,6 +1,7 @@
-# Recyclable Garbage Classification (Multimodal MSW)
+# Recyclable Garbage Classification (MMoRWaD)
 
-Code for a multimodal municipal solid waste (MSW) workflow using synchronized **RGB**, **depth**, **video**, and **impact audio**.
+Code for The Multi Modal Recyclable Waste Management
+Dataset workflow using synchronized **RGB**, **depth**, **video**, and **impact audio**.
 
 > **Temporary / complementary repository:** This code repository complements the **dataset repository** and the related publication material. It will be updated and further cleaned when I become available.
 
