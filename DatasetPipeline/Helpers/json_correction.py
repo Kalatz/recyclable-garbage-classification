@@ -6,6 +6,7 @@ from pathlib import Path
 import argparse
 
 def parse_args():
+    """Parse dataset CSV and JSONL paths used for item-count synchronization."""
     repo_root = Path(__file__).resolve().parents[2]
     parser = argparse.ArgumentParser()
     parser.add_argument("--csv-file", default=str(repo_root / "dataset" / "dataset.csv"))

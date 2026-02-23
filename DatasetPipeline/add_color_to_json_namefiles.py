@@ -5,6 +5,7 @@ from pathlib import Path
 import argparse
 
 def parse_args():
+    """Parse CLI arguments for image folder and COCO input/output files."""
     repo_root = Path(__file__).resolve().parent.parent
     parser = argparse.ArgumentParser()
     parser.add_argument(
@@ -29,6 +30,7 @@ def normalize_filename(filename):
     return re.sub(r'(H\d\d)', '', filename)
 
 def main():
+    """Update COCO image filenames to match files currently present on disk."""
     args = parse_args()
 
     # Load COCO JSON

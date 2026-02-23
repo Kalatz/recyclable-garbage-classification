@@ -25,6 +25,7 @@ COLOR_MAPPING = {
 }
 
 def parse_args():
+    """Parse CLI arguments for source CSV and modality directories."""
     repo_root = Path(__file__).resolve().parent.parent
     parser = argparse.ArgumentParser()
     parser.add_argument(
@@ -62,6 +63,7 @@ def insert_hue_after_material(filename, hue_code):
     return f"{pre}_M{material_code}{hue_code}{rest}"
 
 def main(target_dir, csv_file):
+    """Insert hue codes in filenames in a target directory using CSV labels."""
     df = pd.read_csv(csv_file)
 
     if "ID" not in df.columns or "Hue" not in df.columns:

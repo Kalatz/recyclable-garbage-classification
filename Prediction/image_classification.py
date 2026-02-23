@@ -10,6 +10,7 @@ from pathlib import Path
 
 
 def _resolve_path(env_name, fallback_relative):
+    """Resolve a model path from environment variable or repo-relative fallback."""
     if env_name in os.environ and os.environ[env_name]:
         return os.environ[env_name]
     repo_root = Path(__file__).resolve().parent.parent
@@ -17,6 +18,7 @@ def _resolve_path(env_name, fallback_relative):
 
 
 def img_pred(image_path):
+    """Predict material probabilities and class label from a single image."""
     # Class mapping dict
     class_mapping = {'compound': 0, 'glass': 1, 'metal': 2, 'paper': 3, 'plastic': 4}
     

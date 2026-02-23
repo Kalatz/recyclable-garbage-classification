@@ -95,6 +95,7 @@ def orig_to_disp(orig_x, orig_y):
     return disp_x, disp_y
 
 def make_full_window(win_name):
+    """Create and resize an OpenCV window to cover the full screen."""
     # get screen size using tkinter
     root = tk.Tk()
     screen_w = root.winfo_screenwidth()
@@ -106,6 +107,7 @@ def make_full_window(win_name):
     cv2.moveWindow(win_name, 0, 0)  # top-left corner
 
 def enhance_contrast(img):
+    """Apply CLAHE-based contrast enhancement in LAB color space."""
     # Convert to LAB color space
     lab = cv2.cvtColor(img, cv2.COLOR_BGR2LAB)
     l, a, b = cv2.split(lab)
@@ -121,6 +123,7 @@ def enhance_contrast(img):
     
 # Mouse callback
 def mouse_cb(event, x, y, flags, param):
+    """Handle point placement/removal in annotation mode."""
     # always update last mouse display coords (used when toggling zoom)
     state["mouse_disp"] = (x, y)
 
@@ -135,6 +138,7 @@ def mouse_cb(event, x, y, flags, param):
 
 # Save progress (incremental)
 def save_progress():
+    """Persist current annotation progress for resumable sessions."""
     progress["last_index"] = state["idx"]
     progress["annotations"] = annotations_manual
     with open(progress_file, "w") as f:
@@ -143,6 +147,7 @@ def save_progress():
 
 # Save final COCO JSON (images entries come from bad_ids mapping)
 def save_coco():
+    """Write collected manual polygons to a COCO-style JSON file."""
     coco_dict = {
         "images": [],
         "annotations": annotations_manual,
@@ -204,6 +209,7 @@ def show_next():
 
 # Draw current image & points
 def redraw():
+    """Render current frame, optional zoom, and polygon points to the UI."""
     if current_img is None:
         return
 
@@ -242,6 +248,7 @@ def redraw():
     cv2.imshow("Annotator", display)
 
 def main_loop():
+    """Run interactive loop for polygon annotation and navigation."""
     global contrast_enabled
     if not show_next():
         return  # nothing to annotate

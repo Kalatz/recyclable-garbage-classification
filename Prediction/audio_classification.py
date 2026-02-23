@@ -10,6 +10,7 @@ from pathlib import Path
 
 
 def _resolve_path(env_name, fallback_relative):
+    """Resolve a model path from environment variable or repo-relative fallback."""
     if env_name in os.environ and os.environ[env_name]:
         return os.environ[env_name]
     repo_root = Path(__file__).resolve().parent.parent

@@ -23,6 +23,7 @@ state = None
 
 
 def main():
+    """Initialize reviewer state and launch color-labeling UI workflow."""
     global images, annotations, color_labels, fig, ax, state
 
     # --- Load COCO dataset ---
@@ -54,6 +55,7 @@ def main():
 
 
 def save_colors():
+    """Persist current color labels and cursor index to disk."""
     with open(color_file, "w") as f:
         json.dump(color_labels, f, indent=2)
 
@@ -74,6 +76,7 @@ def remove_label_for_image(img_id):
 
 
 def show_image(idx):
+    """Render one image (zoomed to bbox when available) and request a color label."""
     global fig, ax
     ax.clear()
 
@@ -162,6 +165,7 @@ def show_image(idx):
 
 
 def next_image():
+    """Advance to the next image and stop cleanly when labeling is complete."""
     state["idx"] += 1
     if state["idx"] >= len(images):
         print("Color labeling complete!")

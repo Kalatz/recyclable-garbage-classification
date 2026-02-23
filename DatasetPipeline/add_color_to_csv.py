@@ -4,6 +4,7 @@ from pathlib import Path
 import argparse
 
 def parse_args():
+    """Parse CLI arguments for COCO/CSV input and output file paths."""
     repo_root = Path(__file__).resolve().parent.parent
     parser = argparse.ArgumentParser()
     parser.add_argument(
@@ -22,6 +23,7 @@ def parse_args():
 
 
 def main():
+    """Merge color labels from COCO categories into the dataset CSV."""
     args = parse_args()
 
     with open(args.coco_json, 'r', encoding='utf-8') as coco_file:

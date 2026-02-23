@@ -19,7 +19,10 @@ def compute_nfft(sampling_rate, f_res=1):
     return nfft
 
 class Config:
+    """Container for MFCC extraction parameters used at inference time."""
+
     def __init__(self, mode='conv', nfilt=40, nfeat=20, nfft=None, rate=None):
+        """Initialize audio-feature parameters."""
         self.mode = mode
         self.nfilt = nfilt
         self.nfeat = nfeat

@@ -50,6 +50,7 @@ def save_progress(img_id):
 
 
 def main():
+    """Load dataset assets and start the interactive image/metadata viewer."""
     global images, annotations, csv_data, fig, ax_img, ax_info, state
 
     # --- Load COCO ---
@@ -85,6 +86,7 @@ def main():
 
 
 def show_image():
+    """Render current image, overlay segmentation, and show CSV attributes."""
     ax_img.clear()
     ax_info.clear()
 
@@ -188,6 +190,7 @@ def show_image():
 
 
 def on_key(event):
+    """Handle keyboard controls for navigation, overlay toggle, and exit."""
     if event.key == " ":
         state["show_seg"] = not state["show_seg"]
         show_image()

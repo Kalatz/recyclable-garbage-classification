@@ -3,7 +3,10 @@ import re
 import pandas as pd
 
 class Interpreter:
+    """Parse and reconstruct encoded dataset filenames and attribute mappings."""
+
     def __init__(self):
+        """Initialize material, hue, and binary code lookup tables."""
         # ===== MATERIAL =====
         self.MATERIAL_MAPPING = {
             "01": "Polyethylene Terephthalate (PET)",
@@ -56,6 +59,7 @@ class Interpreter:
     # Helpers
     # --------------------------------------------------
     def get_key(self, value, mapping):
+        """Return the first key in a mapping that matches a given value."""
         for k, v in mapping.items():
             if v == value:
                 return k
@@ -77,6 +81,7 @@ class Interpreter:
     # Human-readable description
     # --------------------------------------------------
     def description(self, name):
+        """Decode an encoded filename suffix into human-readable attributes."""
         parts = self.parse_name(name)
 
         return {
@@ -92,6 +97,7 @@ class Interpreter:
     # Rebuild filename from DataFrame row
     # --------------------------------------------------
     def reverse_from_dataframe_row(self, row, datatype="none"):
+        """Build an encoded filename (or suffix) from a labeled dataframe row."""
         material = self.get_key(row["Material"], self.MATERIAL_MAPPING)
         hue = self.get_key(row["Hue"], self.COLOR_MAPPING)
         top = self.get_key(row["Top/Cap"], self.BINARY_MAPPING)

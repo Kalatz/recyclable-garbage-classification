@@ -23,6 +23,7 @@ state = None
 
 
 def main():
+    """Initialize COCO mask review session and open the Good/Bad UI."""
     global coco, images, annotations, progress, reviewed_ids, fig, ax, state
 
     # Optional recheck file
@@ -93,11 +94,13 @@ def main():
 
 
 def save_progress():
+    """Write current review progress (good/bad IDs and index) to disk."""
     with open(progress_goodbad_file, "w") as f:
         json.dump(progress, f, indent=2)
 
 
 def show_image(idx):
+    """Display one image with optional segmentation overlay for manual review."""
     global fig, ax
     ax.clear()
 
@@ -179,10 +182,12 @@ def show_image(idx):
 # Button Callbacks
 
 def on_good(event):
+    """Mark current sample as good and move forward."""
     update_label("good")
 
 
 def on_bad(event):
+    """Mark current sample as bad and move forward."""
     update_label("bad")
 
 
@@ -207,6 +212,7 @@ def on_back(event):
 
 
 def on_quit(event):
+    """Persist current state and close the review window."""
     save_progress()
     print(f"Progress saved. Exiting at index {state['idx']}.")
     plt.close(fig)
@@ -231,6 +237,7 @@ def update_label(label):
 
 
 def next_image():
+    """Advance to the next item and finish when all images are reviewed."""
     state["idx"] += 1
     if state["idx"] >= len(images):
         print("Review complete!")
