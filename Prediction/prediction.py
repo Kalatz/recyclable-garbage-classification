@@ -6,13 +6,14 @@ import sys
 from pathlib import Path
 
 def run_script(command):
-    """Runs a script in a separate process and captures its output."""
+    """Execute a subprocess command and return stripped stdout/stderr."""
     
     result = subprocess.run(command, capture_output=True, text=True)
     
     return result.stdout.strip(), result.stderr.strip()
 
 def predictions(audio_path, image_path):
+    """Run audio and image classifiers and return their JSON-decoded outputs."""
     script_dir = Path(__file__).resolve().parent
     repo_root = script_dir.parent
 
@@ -51,6 +52,7 @@ def predictions(audio_path, image_path):
     return final_output
 
 def combine_predictions(final_output):
+    """Align class orders and average audio/image probabilities into one decision."""
     # Extract predictions and mappings
     audio_pred = np.array(final_output["audio_prediction"]["Material"]["prediction_probabilities"][0])
     image_pred = np.array(final_output["image_prediction"]["prediction_probabilities"][0])
