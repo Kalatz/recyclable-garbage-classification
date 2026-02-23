@@ -1,4 +1,3 @@
-from textwrap import fill
 import cv2
 import time
 import os
@@ -9,9 +8,13 @@ import wave
 import keyboard
 import sys
 import logging
-sys.path.append(r"C:\Users\vkala\Documents\Recyclable-Garbage-Classification\Prediction")
-from prediction import predictions, combine_predictions, run_script
-sys.path.append(r"C:\Users\vkala\Documents\Recyclable-Garbage-Classification\Capture")
+
+CURRENT_DIR = os.path.dirname(os.path.abspath(__file__))
+REPO_ROOT = os.path.dirname(CURRENT_DIR)
+sys.path.append(CURRENT_DIR)
+sys.path.append(os.path.join(REPO_ROOT, "Capture"))
+
+from prediction import predictions, combine_predictions
 from Helper import check_camera, check_microphone, change_last_file_name, delete_placeholder
 
 depth = check_camera()

@@ -2,6 +2,7 @@ import os
 import numpy as np
 from scipy.io import wavfile
 from python_speech_features import mfcc
+from pathlib import Path
 
 def compute_nfft(sampling_rate, f_res=1):
     """
@@ -75,7 +76,8 @@ def extract_mfcc_single(file_path, config, max_mfcc_len, _min, _max):
 if __name__ == '__main__':
     
     # Example usage for single file
-    file_path = r'C:\Users\vkala\Documents\Recyclable-Garbage-Classification\dataset\audio\1a_M01T1L1C0D0.wav' #! Change this to your audio path
+    repo_root = Path(__file__).resolve().parent.parent
+    file_path = repo_root / 'dataset' / 'audio' / 'untouched_audio' / '1a_M01T1L1C0D0.wav'
     config = Config(nfilt=40, nfeat=20, nfft=compute_nfft(48000), rate=48000)
     
     X_single = extract_mfcc_single(file_path, config, 233, -127.77810334218239, 82.62392272611731)
