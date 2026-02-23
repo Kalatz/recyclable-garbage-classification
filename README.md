@@ -20,7 +20,7 @@ To keep this GitHub repository lightweight and reproducible:
 ## Links / identifiers
 
 - **Paper DOI:** `[DOI_PLACEHOLDER_TO_BE_ADDED_AFTER_PUBLICATION]`
-- **Zenodo dataset link:** `[ZENODO_DATASET_LINK_PLACEHOLDER]`
+- **Zenodo dataset link:** `https://zenodo.org/records/18364275`
 
 ## Repository layout (high level)
 
@@ -57,7 +57,7 @@ Example (Conda):
 Please cite the paper and the dataset/repository resources:
 
 - **Paper DOI:** `[DOI_PLACEHOLDER_TO_BE_ADDED_AFTER_PUBLICATION]`
-- **Dataset (Zenodo):** `(https://zenodo.org/records/18364275)`
+- **Dataset (Zenodo):** `https://zenodo.org/records/18364275`
 
 ## Notes / acknowledgments
 
